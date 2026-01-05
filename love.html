@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>Love Rain</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: radial-gradient(circle at top, #1b1b3a, #000);
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .message {
+      position: absolute;
+      top: -50px;
+      color: #ffb3c6;
+      font-size: 18px;
+      white-space: nowrap;
+      pointer-events: none;
+      animation-name: fall;
+      animation-timing-function: linear;
+    }
+
+    .message::before {
+      content: '❤ ';
+      color: #ff0000; /* đỏ tươi */
+      margin-right: 4px;
+    }
+
+    @keyframes fall {
+      from {
+        transform: translateY(0);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(110vh);
+        opacity: 0.8;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<script>
+  const messages = [
+    'Em yêu anh',
+    'Anh là cả thế giới',
+    'Yêu anh nhiều lắm',
+    'Mỗi ngày đều nghĩ về anh',
+    'Anh là điều dịu dàng ấm áp của em',
+    'Ở bên anh là đủ',
+    'Thương anh',
+    'You are my sunshine',
+    'Love you more every day',
+    'Forever with you',
+    'You are the apple of my eyes'
+  ];
+
+  function createMessage() {
+    const msg = document.createElement('div');
+    msg.className = 'message';
+    msg.innerText = messages[Math.floor(Math.random() * messages.length)];
+
+    const size = 14 + Math.random() * 14;
+    msg.style.fontSize = size + 'px';
+
+    msg.style.left = Math.random() * window.innerWidth + 'px';
+
+    const duration = 4 + Math.random() * 6;
+    msg.style.animationDuration = duration + 's';
+
+    document.body.appendChild(msg);
+
+    setTimeout(() => {
+      msg.remove();
+    }, duration * 1000);
+  }
+
+  setInterval(createMessage, 300);
+</script>
+
+</body>
+</html>
